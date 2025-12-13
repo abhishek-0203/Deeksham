@@ -1,0 +1,14 @@
+site:
+  title: "Deeksham"
+
+server:
+  files:
+    dev:
+      contentRoot: "build/processedResources/js/main/public"
+      script: "build/kotlin-webpack/js/developmentExecutable/deeksham.js"
+      api: "build/libs/deeksham.jar"
+    prod:
+      script: "build/kotlin-webpack/js/productionExecutable/deeksham.js"
+      siteRoot: ".kobweb/site"
+
+  port: 8080
