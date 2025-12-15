@@ -1,0 +1,81 @@
+[
+  {
+    "slug": "btech-cse",
+    "title": "B.Tech - Computer Science Engineering",
+    "summary": "Comprehensive program in computer science with focus on software development, AI, and data science",
+    "description": "Our B.Tech in Computer Science Engineering program is designed to provide students with a strong foundation in programming, algorithms, data structures, and modern computing technologies. The curriculum includes hands-on projects, industry internships, and cutting-edge research opportunities.",
+    "duration": "4 years",
+    "credits": 160,
+    "eligibility": "10+2 with Mathematics and Physics (minimum 60%)",
+    "tags": ["Engineering", "Technology", "Software", "AI"],
+    "faculty": ["Dr. Rajesh Kumar", "Dr. Arjun Patel"],
+    "image": "https://placehold.co/600x400/4287f5/ffffff?text=CSE",
+    "departmentId": "cse"
+  },
+  {
+    "slug": "btech-ece",
+    "title": "B.Tech - Electronics & Communication Engineering",
+    "summary": "Advanced program in electronics, communication systems, and embedded technology",
+    "description": "The B.Tech ECE program covers analog and digital electronics, communication systems, signal processing, and VLSI design. Students gain practical experience through state-of-the-art labs and industry collaborations.",
+    "duration": "4 years",
+    "credits": 160,
+    "eligibility": "10+2 with Physics, Chemistry, and Mathematics (minimum 60%)",
+    "tags": ["Engineering", "Electronics", "Communication", "VLSI"],
+    "faculty": ["Dr. Priya Sharma"],
+    "image": "https://placehold.co/600x400/8b5cf6/ffffff?text=ECE",
+    "departmentId": "ece"
+  },
+  {
+    "slug": "btech-me",
+    "title": "B.Tech - Mechanical Engineering",
+    "summary": "Traditional engineering discipline with modern applications",
+    "description": "The Mechanical Engineering program combines classical mechanics with modern technologies like CAD/CAM, robotics, and automation. Students learn design, analysis, and manufacturing processes.",
+    "duration": "4 years",
+    "credits": 160,
+    "eligibility": "10+2 with Physics, Chemistry, and Mathematics (minimum 60%)",
+    "tags": ["Engineering", "Mechanical", "Design", "Manufacturing"],
+    "faculty": ["Prof. Amit Verma"],
+    "image": "https://placehold.co/600x400/22c55e/ffffff?text=Mechanical",
+    "departmentId": "me"
+  },
+  {
+    "slug": "mba",
+    "title": "Master of Business Administration",
+    "summary": "Two-year MBA program with specializations in various domains",
+    "description": "Our MBA program is designed to develop business leaders with strong management skills, strategic thinking, and ethical values. Specializations available in Marketing, Finance, HR, and Operations.",
+    "duration": "2 years",
+    "credits": 80,
+    "eligibility": "Bachelor's degree in any discipline (minimum 50%)",
+    "tags": ["Management", "Business", "Leadership"],
+    "faculty": ["Dr. Sneha Reddy"],
+    "image": "https://placehold.co/600x400/f59e0b/ffffff?text=MBA",
+    "departmentId": "management"
+  },
+  {
+    "slug": "mca",
+    "title": "Master of Computer Applications",
+    "summary": "Professional program for computer applications and software development",
+    "description": "The MCA program focuses on advanced programming, software engineering, database management, and web technologies. Ideal for students wanting to build careers in IT and software development.",
+    "duration": "2 years",
+    "credits": 80,
+    "eligibility": "Bachelor's degree with Mathematics (minimum 50%)",
+    "tags": ["Computer Science", "Programming", "Software"],
+    "faculty": ["Dr. Rajesh Kumar"],
+    "image": "https://placehold.co/600x400/ec4899/ffffff?text=MCA",
+    "departmentId": "cse"
+  },
+  {
+    "slug": "bcom",
+    "title": "Bachelor of Commerce",
+    "summary": "Comprehensive commerce education with practical business knowledge",
+    "description": "B.Com program provides students with strong foundation in accounting, finance, taxation, and business management. Prepares students for professional courses like CA, CMA, and corporate careers.",
+    "duration": "3 years",
+    "credits": 120,
+    "eligibility": "10+2 in Commerce or any stream (minimum 50%)",
+    "tags": ["Commerce", "Accounting", "Finance"],
+    "faculty": ["Prof. Kavita Singh"],
+    "image": "https://placehold.co/600x400/06b6d4/ffffff?text=B.Com",
+    "departmentId": "commerce"
+  }
+]
+

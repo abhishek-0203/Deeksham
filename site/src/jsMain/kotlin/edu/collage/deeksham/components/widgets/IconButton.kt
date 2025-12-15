@@ -10,10 +10,10 @@ import edu.collage.deeksham.CircleButtonVariant
 import edu.collage.deeksham.UncoloredButtonVariant
 
 @Composable
-fun IconButton(onClick: () -> Unit, content: @Composable () -> Unit) {
+fun IconButton(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Button(
         onClick = { onClick() },
-        Modifier.setVariable(ButtonVars.FontSize, 1.em), // Make button icon size relative to parent container font size
+        modifier.setVariable(ButtonVars.FontSize, 1.em), // Make button icon size relative to parent container font size
         variant = CircleButtonVariant.then(UncoloredButtonVariant)
     ) {
         content()

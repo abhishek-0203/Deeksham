@@ -8,8 +8,10 @@ import com.varabyte.kobweb.compose.foundation.layout.Row
 import com.varabyte.kobweb.compose.foundation.layout.Spacer
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
+import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.graphics.Colors
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.core.rememberPageContext
 import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.icons.CloseIcon
 import com.varabyte.kobweb.silk.components.icons.HamburgerIcon
@@ -22,6 +24,7 @@ import com.varabyte.kobweb.silk.components.overlay.Overlay
 import com.varabyte.kobweb.silk.components.overlay.OverlayVars
 import com.varabyte.kobweb.silk.components.overlay.PopupPlacement
 import com.varabyte.kobweb.silk.components.overlay.Tooltip
+import com.varabyte.kobweb.silk.components.text.SpanText
 import com.varabyte.kobweb.silk.style.CssStyle
 import com.varabyte.kobweb.silk.style.animation.Keyframes
 import com.varabyte.kobweb.silk.style.animation.toAnimation
@@ -36,25 +39,80 @@ import edu.collage.deeksham.components.widgets.IconButton
 import edu.collage.deeksham.toSitePalette
 
 val NavHeaderStyle = CssStyle.base {
-    Modifier.fillMaxWidth().padding(1.cssRem)
+    Modifier
+        .fillMaxWidth()
+        .padding(1.cssRem)
+        .position(Position.Fixed)
+        .top(0.px)
+        .left(0.px)
+        .right(0.px)
+        .zIndex(1000)
+        .backgroundColor(Colors.White)
+        .boxShadow(
+            offsetX = 0.px,
+            offsetY = 2.px,
+            blurRadius = 8.px,
+            spreadRadius = 0.px,
+            color = rgba(0, 0, 0, 0.1)
+        )
+}
+
+val NavHeaderDarkStyle = CssStyle {
+    Modifier.backgroundColor(Color.rgb(0x06080B))
 }
 
 @Composable
-private fun NavLink(path: String, text: String) {
-    Link(path, text, variant = UndecoratedLinkVariant.then(UncoloredLinkVariant))
+private fun NavLink(path: String, text: String, isActive: Boolean = false) {
+    Link(
+        path,
+        variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+        modifier = Modifier
+            .padding(0.5.cssRem, 0.75.cssRem)
+            .borderRadius(8.px)
+            .then(
+                if (isActive) {
+                    Modifier
+                        .backgroundColor(ColorMode.current.toSitePalette().brand.primary)
+                        .color(Colors.White)
+                        .fontWeight(700)
+                } else {
+                    Modifier
+                        .color(ColorMode.current.toSitePalette().brand.primary)
+                }
+            )
+    ) {
+        SpanText(text)
+    }
 }
 
 @Composable
 private fun MenuItems() {
-    NavLink("/", "Home")
-    NavLink("/about", "About")
+    val ctx = rememberPageContext()
+    val currentPath = ctx.route.path
+
+    NavLink("/", "Home", isActive = currentPath == "/")
+    NavLink("/about", "About", isActive = currentPath == "/about")
+    NavLink("/courses", "Courses", isActive = currentPath.startsWith("/courses"))
+    NavLink("/faculty", "Faculty", isActive = currentPath == "/faculty")
+    NavLink("/admissions", "Admissions", isActive = currentPath == "/admissions")
+    NavLink("/infrastructure", "Infrastructure", isActive = currentPath == "/infrastructure")
+    NavLink("/gallery", "Gallery", isActive = currentPath == "/gallery")
+    NavLink("/events", "Events", isActive = currentPath == "/events")
+    NavLink("/placements", "Placements", isActive = currentPath == "/placements")
+    NavLink("/contact", "Contact", isActive = currentPath == "/contact")
 }
 
 @Composable
 private fun ColorModeButton() {
     var colorMode by ColorMode.currentState
-    IconButton(onClick = { colorMode = colorMode.opposite },) {
-        if (colorMode.isLight) MoonIcon() else SunIcon()
+    IconButton(
+        onClick = { colorMode = colorMode.opposite }
+    ) {
+        if (colorMode.isLight) {
+            MoonIcon(Modifier.color(Colors.Black))
+        } else {
+            SunIcon(Modifier.color(Colors.Black))
+        }
     }
     Tooltip(ElementTarget.PreviousSibling, "Toggle color mode", placement = PopupPlacement.BottomRight)
 }
@@ -98,11 +156,13 @@ enum class SideMenuState {
 }
 
 @Composable
+@Suppress("UNUSED_VALUE", "UNUSED_VARIABLE")
 fun NavHeader() {
     Row(NavHeaderStyle.toModifier(), verticalAlignment = Alignment.CenterVertically) {
-        Link("https://kobweb.varabyte.com") {
+        Link("/") {
             // Block display overrides inline display of the <img> tag, so it calculates centering better
-            Image("/kobweb-logo.png", "Kobweb Logo", Modifier.height(2.cssRem).display(DisplayStyle.Block))
+//            Image("/deeksham-logo.svg", "Deeksham Logo", Modifier.height(2.5.cssRem).display(DisplayStyle.Block))
+            Image("/deeksham-logo.svg", "Deeksham Logo", Modifier.height(2.5.cssRem).margin(top = 15.px))
         }
 
         Spacer()
