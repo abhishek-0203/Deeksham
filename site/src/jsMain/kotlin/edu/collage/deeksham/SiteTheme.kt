@@ -33,7 +33,8 @@ object SitePalettes {
         )
     )
     val dark = SitePalette(
-        nearBackground = Color.rgb(0x13171F),
+        // Lighten nearBackground slightly for better contrast with secondary text
+        nearBackground = Color.rgb(0x1A1F2A), // was 0x13171F
         cobweb = Colors.LightGray.inverted(),
         brand = SitePalette.Brand(
             primary = Color.rgb(0x3C83EF),
@@ -53,6 +54,7 @@ fun ColorMode.toSitePalette(): SitePalette {
 fun initTheme(ctx: InitSilkContext) {
     ctx.theme.palettes.light.background = Color.rgb(0xFAFAFA)
     ctx.theme.palettes.light.color = Colors.Black
+    // Keep foreground bright in dark for strong text contrast
     ctx.theme.palettes.dark.background = Color.rgb(0x06080B)
     ctx.theme.palettes.dark.color = Colors.White
 }
