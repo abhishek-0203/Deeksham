@@ -1,0 +1,4 @@
+I am writing Kobweb website.
+Act as a Professional & Senior Kotlin Kobweb Developer.
+
+Create colleage Gallery page in /Users/ashwani/Kobweb/Deeksham/site/src/jsMain/kotlin/edu/collage/deeksham/pages/Gallery.kt.
