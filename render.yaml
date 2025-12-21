@@ -5,6 +5,6 @@ services:
   - type: web
     name: deeksham
     runtime: static
-    buildCommand: chmod +x ./gradlew && ./gradlew kobwebExport -PkobwebExportLayout=STATIC -PkobwebBuildTarget=RELEASE --no-daemon
+    buildCommand: chmod +x ./build.sh && ./build.sh
     staticPublishPath: site/.kobweb/site
 
