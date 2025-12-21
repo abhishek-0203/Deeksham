@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "intro-to-programming",
+    "title": "Intro to Programming",
+    "summary": "An introduction to programming with Kotlin and fundamentals.",
+    "credits": 4,
+    "tags": ["kotlin", "intro"],
+    "faculty": ["alice-smith"],
+    "image": "/kobweb-logo.png"
+  }
+]
