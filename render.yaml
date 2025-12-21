@@ -1,10 +1,10 @@
 # Render.com Blueprint Configuration
-# For deploying Kobweb static site
+# For deploying Kobweb static site (pre-built)
 
 services:
   - type: web
     name: deeksham
     runtime: static
-    buildCommand: chmod +x ./build.sh && ./build.sh
+    buildCommand: "true"
     staticPublishPath: site/.kobweb/site
 
