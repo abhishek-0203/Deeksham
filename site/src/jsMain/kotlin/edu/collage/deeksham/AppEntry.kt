@@ -24,7 +24,11 @@ private const val COLOR_MODE_KEY = "deeksham:colorMode"
 
 @InitSilk
 fun initColorMode(ctx: InitSilkContext) {
-    ctx.config.initialColorMode = ColorMode.loadFromLocalStorage(COLOR_MODE_KEY) ?: ColorMode.systemPreference
+    ctx.config.initialColorMode = try {
+        ColorMode.loadFromLocalStorage(COLOR_MODE_KEY) ?: ColorMode.LIGHT
+    } catch (e: Exception) {
+        ColorMode.LIGHT
+    }
 }
 
 @InitSilk
@@ -40,7 +44,11 @@ fun AppEntry(content: @Composable () -> Unit) {
     SilkApp {
         val colorMode = ColorMode.current
         LaunchedEffect(colorMode) {
-            colorMode.saveToLocalStorage(COLOR_MODE_KEY)
+            try {
+                colorMode.saveToLocalStorage(COLOR_MODE_KEY)
+            } catch (e: Exception) {
+                // Ignore localStorage errors
+            }
         }
         Surface(SmoothColorStyle.toModifier().minHeight(100.vh)) {
             content()
