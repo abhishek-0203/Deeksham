@@ -1,24 +1,26 @@
 # Render.com Blueprint Configuration
-        destination: /index.html
-        source: /*
-      - type: rewrite
-    routes:
-        value: public, max-age=0, must-revalidate
-        name: Cache-Control
-      - path: /index.html
-        value: public, max-age=31536000
-        name: Cache-Control
-      - path: /*
-    headers:
-        value: "17"
-      - key: JAVA_VERSION
-    envVars:
-    staticPublishPath: site/.kobweb/site
-    buildCommand: ./build.sh
-    runtime: static
-    name: deeksham
-  - type: web
-services:
+# For deploying Kobweb static site (pre-built)
 
-# For deploying Kobweb static site
+services:
+  - type: web
+    name: deeksham
+    runtime: static
+    buildCommand: echo "Using pre-built static files"
+    staticPublishPath: site/.kobweb/site
+    headers:
+      - path: "/*.js"
+        name: Cache-Control
+        value: public, max-age=31536000
+      - path: "/*.css"
+        name: Cache-Control
+        value: public, max-age=31536000
+      - path: "/*.svg"
+        name: Cache-Control
+        value: public, max-age=31536000
+      - path: "/*.png"
+        name: Cache-Control
+        value: public, max-age=31536000
+      - path: "/*.ico"
+        name: Cache-Control
+        value: public, max-age=31536000
 
